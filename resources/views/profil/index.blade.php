@@ -82,4 +82,47 @@
         </div>
     </form>
 </div>
+
+{{-- ==== Techniciens disponibles ==== --}}
+<button type="button" class="btn btn-outline-primary mt-4"
+        data-bs-toggle="collapse"
+        data-bs-target="#techniciensCollapse"
+        aria-expanded="false"
+        aria-controls="techniciensCollapse">
+    <i class="fa-solid fa-users"></i> Techniciens disponibles
+</button>
+
+<div class="collapse mt-3" id="techniciensCollapse">
+    @if($techniciens->isEmpty())
+        <p class="text-muted">Aucun technicien enregistré.</p>
+    @else
+        <div class="table-responsive">
+            <table class="table table-sm table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nom</th>
+                        <th>Profil</th>
+                        <th>Date d’intervention</th>
+                        <th>Heure début</th>
+                        <th>Heure fin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($techniciens as $tech)
+                        @php
+                            $pivot = $tech->interventions->first()?->pivot ?? null;
+                        @endphp
+                        <tr>
+                            <td>{{ $tech->prenom }} {{ $tech->nom }}</td>
+                            <td>{{ $tech->profil->libelle ?? '—' }}</td>
+                            <td>{{ $pivot ? \Carbon\Carbon::parse($pivot->date_intervention)->format('d/m/Y') : '—' }}</td>
+                            <td>{{ $pivot->heure_debut ?? '—' }}</td>
+                            <td>{{ $pivot->heure_fin ?? '—' }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+</div>
 @endsection
