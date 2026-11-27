@@ -28,16 +28,15 @@ $sections = [
 @endphp
 
 @foreach($sections as $section)
-<div class="card" style="margin-bottom:1.5rem">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; border-bottom:1px solid #e2e8f0">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-    <h3 style="margin:0;">{{ $section['label'] }}</h3>
+<details class="mb-3">
+    <summary class="h5 d-flex justify-content-between align-items-center p-2 bg-light rounded">
+        {{ $section['label'] }}
     @if($section['type'] === 'localite')
-        <a href="{{ route('export.localites') }}" class="btn btn-secondary btn-sm">
+        <a href="{{ route('export.localites') }}" class="btn btn-sm btn-secondary ms-2">
             <i class="fas fa-file-excel"></i> Exporter Excel
         </a>
     @endif
-</div>
+</summary>
 
     <div style="padding:1rem 1.5rem">
         {{-- Formulaire ajout --}}
@@ -98,6 +97,6 @@ $sections = [
             </tbody>
         </table>
     </div>
-</div>
+</details>
 @endforeach
 @endsection

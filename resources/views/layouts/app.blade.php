@@ -107,12 +107,14 @@
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
                 </form>
+<button id="themeToggle" class="btn btn-outline-secondary mt-2" title="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
             </div>
             @endauth
         </aside>
         
         <!-- MAIN CONTENT AREA -->
         <main class="main-content">
+
             @if(!Auth::user()->isResponsable())
             @php $nbIncidents = \App\Models\Incident::whereHas('statutIncident', fn($q) => $q->where('libelle','Signalé'))->count(); @endphp
             @if($nbIncidents > 0)
@@ -141,7 +143,8 @@
             @endif
             
             @yield('content')
-        </main>
+        
+</main>
         
     </div>
     <!-- MODAL DE CONFIRMATION DE SUPPRESSION -->

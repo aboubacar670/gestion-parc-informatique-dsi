@@ -5,13 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Technicien;
 
 class ProfilController extends Controller
 {
     public function index()
     {
         $user = Auth::user();
-        return view('profil.index', compact('user'));
+        $techniciens = Technicien::with('profil')->orderBy('nom')->get();
+        return view('profil.index', compact('user', 'techniciens'));
     }
 
     public function update(Request $request)

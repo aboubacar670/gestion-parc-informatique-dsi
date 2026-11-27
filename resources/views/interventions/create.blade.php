@@ -83,7 +83,9 @@
             </div>
             
         </div>
-                <div class="form-group" style="margin-top: 1.5rem;">
+                <button type="button" class="btn btn-outline-primary mb-3" data-bs-toggle="collapse" data-bs-target="#technicienCollapseCreate" aria-expanded="false" aria-controls="technicienCollapseCreate">Assignation des techniciens</button>
+<div class="collapse" id="technicienCollapseCreate">
+<div class="form-group" style="margin-top: 1.5rem;">
             <label class="form-label">Techniciens assignés (optionnel)</label>
 
             @if($techniciens->isEmpty())

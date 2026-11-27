@@ -1,0 +1,54 @@
+/* public/css/custom.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --primary: hsl(210,55%,30%);
+    --primary-light: hsl(210,55%,45%);
+    --accent: hsl(190,65%,45%);
+    --bg: #f8f9fa;
+    --text: #212529;
+    --border-radius: .5rem;
+}
+.dark-mode {
+    --bg: #212529;
+    --text: #f8f9fa;
+    --primary: hsl(210,55%,50%);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a, .btn-primary {
+    color: var(--primary);
+}
+
+.card {
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+    transition: transform .2s, box-shadow .2s;
+    background: var(--bg);
+    border: none;
+}
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.btn {
+    transition: background-color .2s, color .2s;
+}
+
+.collapse.show {
+    animation: fadeIn .3s ease forwards;
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* Utility for hidden until animated */
+.has-animation {opacity:0; transform: translateY(20px);}
+.has-animation.appear {opacity:1; transform: translateY(0); transition: opacity .4s, transform .4s;}
